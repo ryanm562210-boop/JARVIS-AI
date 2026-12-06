@@ -1,0 +1,6 @@
+{
+  "name": "J.A.R.V.I.S. AI Assistant",
+  "description": "Futuristic Iron Man-inspired AI assistant powered by the Gemini Live API with real-time voice and browser assistance.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #04070d;
+    color: #e2e8f0;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom HUD animations using compositor-only properties (transform, opacity) */
+@keyframes reactor-spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reactor-spin-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes hud-pulse-ring {
+  0%, 100% {
+    transform: scale(0.98);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 0.85;
+  }
+}
+
+@keyframes boot-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.animate-reactor-cw {
+  animation: reactor-spin-cw 28s linear infinite;
+}
+
+.animate-reactor-ccw {
+  animation: reactor-spin-ccw 19s linear infinite;
+}
+
+.animate-reactor-fast-cw {
+  animation: reactor-spin-cw 9s linear infinite;
+}
+
+.animate-hud-pulse {
+  animation: hud-pulse-ring 2.6s ease-in-out infinite;
+}
+
+.animate-boot-scan {
+  animation: boot-scan 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Subtle custom scrollbars for holographic panels */
+.hud-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.hud-scroll::-webkit-scrollbar-track {
+  background: rgba(7, 13, 27, 0.4);
+}
+
+.hud-scroll::-webkit-scrollbar-thumb {
+  background: rgba(6, 182, 212, 0.28);
+  border-radius: 3px;
+}
+
+.hud-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.55);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-reactor-cw,
+  .animate-reactor-ccw,
+  .animate-reactor-fast-cw,
+  .animate-hud-pulse,
+  .animate-boot-scan {
+    animation: none !important;
+  }
+}
+
+/* Precision tactical HUD background & holographic surface depth */
+.hud-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.holo-panel {
+  background: linear-gradient(180deg, rgba(10, 22, 46, 0.88) 0%, rgba(6, 13, 28, 0.92) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(56, 189, 248, 0.16),
+    0 14px 38px rgba(2, 6, 18, 0.55);
+}
+
+.holo-stage {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(14, 116, 144, 0.18) 0%,
+    rgba(7, 17, 38, 0.82) 55%,
+    rgba(4, 8, 18, 0.96) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(56, 189, 248, 0.22),
+    inset 0 0 42px rgba(6, 182, 212, 0.08),
+    0 18px 46px rgba(2, 6, 18, 0.65);
+}
+
